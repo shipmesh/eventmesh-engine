@@ -1,0 +1,647 @@
+{
+	"id": "a857261d-eb8d-4e11-811a-7f55ac214aa1",
+	"prevId": "e9f470e8-3245-45e2-b41d-0ca7d9362324",
+	"version": "7",
+	"dialect": "postgresql",
+	"tables": {
+		"public.users": {
+			"name": "users",
+			"schema": "",
+			"columns": {
+				"id": {
+					"name": "id",
+					"type": "uuid",
+					"primaryKey": true,
+					"notNull": true,
+					"default": "gen_random_uuid()"
+				},
+				"email": {
+					"name": "email",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"name": {
+					"name": "name",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"created_at": {
+					"name": "created_at",
+					"type": "timestamp with time zone",
+					"primaryKey": false,
+					"notNull": true,
+					"default": "now()"
+				},
+				"updated_at": {
+					"name": "updated_at",
+					"type": "timestamp with time zone",
+					"primaryKey": false,
+					"notNull": true,
+					"default": "now()"
+				}
+			},
+			"indexes": {},
+			"foreignKeys": {},
+			"compositePrimaryKeys": {},
+			"uniqueConstraints": {
+				"users_email_unique": {
+					"name": "users_email_unique",
+					"nullsNotDistinct": false,
+					"columns": ["email"]
+				}
+			},
+			"policies": {},
+			"checkConstraints": {},
+			"isRLSEnabled": false
+		},
+		"public.accounts": {
+			"name": "accounts",
+			"schema": "",
+			"columns": {
+				"id": {
+					"name": "id",
+					"type": "uuid",
+					"primaryKey": true,
+					"notNull": true,
+					"default": "gen_random_uuid()"
+				},
+				"api_key": {
+					"name": "api_key",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"email": {
+					"name": "email",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"fingerprint": {
+					"name": "fingerprint",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"credits": {
+					"name": "credits",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": true,
+					"default": 100
+				},
+				"created_at": {
+					"name": "created_at",
+					"type": "timestamp with time zone",
+					"primaryKey": false,
+					"notNull": true,
+					"default": "now()"
+				}
+			},
+			"indexes": {},
+			"foreignKeys": {},
+			"compositePrimaryKeys": {},
+			"uniqueConstraints": {
+				"accounts_api_key_unique": {
+					"name": "accounts_api_key_unique",
+					"nullsNotDistinct": false,
+					"columns": ["api_key"]
+				},
+				"accounts_fingerprint_unique": {
+					"name": "accounts_fingerprint_unique",
+					"nullsNotDistinct": false,
+					"columns": ["fingerprint"]
+				}
+			},
+			"policies": {},
+			"checkConstraints": {},
+			"isRLSEnabled": false
+		},
+		"public.connectors": {
+			"name": "connectors",
+			"schema": "",
+			"columns": {
+				"id": {
+					"name": "id",
+					"type": "text",
+					"primaryKey": true,
+					"notNull": true
+				},
+				"name": {
+					"name": "name",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"type": {
+					"name": "type",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"capabilities": {
+					"name": "capabilities",
+					"type": "text[]",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"schema": {
+					"name": "schema",
+					"type": "jsonb",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"filter_params": {
+					"name": "filter_params",
+					"type": "text[]",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"event_types": {
+					"name": "event_types",
+					"type": "text[]",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"status": {
+					"name": "status",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true,
+					"default": "'active'"
+				},
+				"created_at": {
+					"name": "created_at",
+					"type": "timestamp with time zone",
+					"primaryKey": false,
+					"notNull": true,
+					"default": "now()"
+				}
+			},
+			"indexes": {},
+			"foreignKeys": {},
+			"compositePrimaryKeys": {},
+			"uniqueConstraints": {},
+			"policies": {},
+			"checkConstraints": {},
+			"isRLSEnabled": false
+		},
+		"public.tags": {
+			"name": "tags",
+			"schema": "",
+			"columns": {
+				"id": {
+					"name": "id",
+					"type": "text",
+					"primaryKey": true,
+					"notNull": true
+				},
+				"parent": {
+					"name": "parent",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"label": {
+					"name": "label",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				}
+			},
+			"indexes": {},
+			"foreignKeys": {
+				"tags_parent_tags_id_fk": {
+					"name": "tags_parent_tags_id_fk",
+					"tableFrom": "tags",
+					"tableTo": "tags",
+					"columnsFrom": ["parent"],
+					"columnsTo": ["id"],
+					"onDelete": "no action",
+					"onUpdate": "no action"
+				}
+			},
+			"compositePrimaryKeys": {},
+			"uniqueConstraints": {},
+			"policies": {},
+			"checkConstraints": {},
+			"isRLSEnabled": false
+		},
+		"public.subscriptions": {
+			"name": "subscriptions",
+			"schema": "",
+			"columns": {
+				"id": {
+					"name": "id",
+					"type": "uuid",
+					"primaryKey": true,
+					"notNull": true,
+					"default": "gen_random_uuid()"
+				},
+				"account_id": {
+					"name": "account_id",
+					"type": "uuid",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"raw_intent": {
+					"name": "raw_intent",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"connectors": {
+					"name": "connectors",
+					"type": "jsonb",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"matcher": {
+					"name": "matcher",
+					"type": "jsonb",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"tags": {
+					"name": "tags",
+					"type": "text[]",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"sensitivity": {
+					"name": "sensitivity",
+					"type": "real",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"limit": {
+					"name": "limit",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"delivery_count": {
+					"name": "delivery_count",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": true,
+					"default": 0
+				},
+				"delivery_method": {
+					"name": "delivery_method",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"delivery_endpoint": {
+					"name": "delivery_endpoint",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"embedding": {
+					"name": "embedding",
+					"type": "vector(1536)",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"status": {
+					"name": "status",
+					"type": "subscription_status",
+					"typeSchema": "public",
+					"primaryKey": false,
+					"notNull": true,
+					"default": "'paused'"
+				},
+				"created_at": {
+					"name": "created_at",
+					"type": "timestamp with time zone",
+					"primaryKey": false,
+					"notNull": true,
+					"default": "now()"
+				}
+			},
+			"indexes": {},
+			"foreignKeys": {
+				"subscriptions_account_id_accounts_id_fk": {
+					"name": "subscriptions_account_id_accounts_id_fk",
+					"tableFrom": "subscriptions",
+					"tableTo": "accounts",
+					"columnsFrom": ["account_id"],
+					"columnsTo": ["id"],
+					"onDelete": "no action",
+					"onUpdate": "no action"
+				}
+			},
+			"compositePrimaryKeys": {},
+			"uniqueConstraints": {},
+			"policies": {},
+			"checkConstraints": {},
+			"isRLSEnabled": false
+		},
+		"public.connector_rules": {
+			"name": "connector_rules",
+			"schema": "",
+			"columns": {
+				"id": {
+					"name": "id",
+					"type": "uuid",
+					"primaryKey": true,
+					"notNull": true,
+					"default": "gen_random_uuid()"
+				},
+				"connector_id": {
+					"name": "connector_id",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"filter": {
+					"name": "filter",
+					"type": "jsonb",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"ref_count": {
+					"name": "ref_count",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": true,
+					"default": 1
+				},
+				"activated_at": {
+					"name": "activated_at",
+					"type": "timestamp with time zone",
+					"primaryKey": false,
+					"notNull": true,
+					"default": "now()"
+				}
+			},
+			"indexes": {},
+			"foreignKeys": {
+				"connector_rules_connector_id_connectors_id_fk": {
+					"name": "connector_rules_connector_id_connectors_id_fk",
+					"tableFrom": "connector_rules",
+					"tableTo": "connectors",
+					"columnsFrom": ["connector_id"],
+					"columnsTo": ["id"],
+					"onDelete": "no action",
+					"onUpdate": "no action"
+				}
+			},
+			"compositePrimaryKeys": {},
+			"uniqueConstraints": {},
+			"policies": {},
+			"checkConstraints": {},
+			"isRLSEnabled": false
+		},
+		"public.deliveries": {
+			"name": "deliveries",
+			"schema": "",
+			"columns": {
+				"id": {
+					"name": "id",
+					"type": "uuid",
+					"primaryKey": true,
+					"notNull": true,
+					"default": "gen_random_uuid()"
+				},
+				"subscription_id": {
+					"name": "subscription_id",
+					"type": "uuid",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"event_id": {
+					"name": "event_id",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"content": {
+					"name": "content",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"sources": {
+					"name": "sources",
+					"type": "jsonb",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"match_type": {
+					"name": "match_type",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"similarity": {
+					"name": "similarity",
+					"type": "real",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"credits_before": {
+					"name": "credits_before",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"credits_after": {
+					"name": "credits_after",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"delivered_at": {
+					"name": "delivered_at",
+					"type": "timestamp with time zone",
+					"primaryKey": false,
+					"notNull": true,
+					"default": "now()"
+				}
+			},
+			"indexes": {},
+			"foreignKeys": {
+				"deliveries_subscription_id_subscriptions_id_fk": {
+					"name": "deliveries_subscription_id_subscriptions_id_fk",
+					"tableFrom": "deliveries",
+					"tableTo": "subscriptions",
+					"columnsFrom": ["subscription_id"],
+					"columnsTo": ["id"],
+					"onDelete": "no action",
+					"onUpdate": "no action"
+				}
+			},
+			"compositePrimaryKeys": {},
+			"uniqueConstraints": {},
+			"policies": {},
+			"checkConstraints": {},
+			"isRLSEnabled": false
+		},
+		"public.credit_transactions": {
+			"name": "credit_transactions",
+			"schema": "",
+			"columns": {
+				"id": {
+					"name": "id",
+					"type": "uuid",
+					"primaryKey": true,
+					"notNull": true,
+					"default": "gen_random_uuid()"
+				},
+				"account_id": {
+					"name": "account_id",
+					"type": "uuid",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"credits": {
+					"name": "credits",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"amount_usd": {
+					"name": "amount_usd",
+					"type": "numeric(10, 6)",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"x402_proof": {
+					"name": "x402_proof",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"type": {
+					"name": "type",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"created_at": {
+					"name": "created_at",
+					"type": "timestamp with time zone",
+					"primaryKey": false,
+					"notNull": true,
+					"default": "now()"
+				}
+			},
+			"indexes": {},
+			"foreignKeys": {
+				"credit_transactions_account_id_accounts_id_fk": {
+					"name": "credit_transactions_account_id_accounts_id_fk",
+					"tableFrom": "credit_transactions",
+					"tableTo": "accounts",
+					"columnsFrom": ["account_id"],
+					"columnsTo": ["id"],
+					"onDelete": "no action",
+					"onUpdate": "no action"
+				}
+			},
+			"compositePrimaryKeys": {},
+			"uniqueConstraints": {},
+			"policies": {},
+			"checkConstraints": {},
+			"isRLSEnabled": false
+		},
+		"public.webhook_registrations": {
+			"name": "webhook_registrations",
+			"schema": "",
+			"columns": {
+				"id": {
+					"name": "id",
+					"type": "uuid",
+					"primaryKey": true,
+					"notNull": true,
+					"default": "gen_random_uuid()"
+				},
+				"alchemy_webhook_id": {
+					"name": "alchemy_webhook_id",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"webhook_type": {
+					"name": "webhook_type",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"network": {
+					"name": "network",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"addresses": {
+					"name": "addresses",
+					"type": "text[]",
+					"primaryKey": false,
+					"notNull": false,
+					"default": "'{}'"
+				},
+				"nft_filters": {
+					"name": "nft_filters",
+					"type": "jsonb",
+					"primaryKey": false,
+					"notNull": false,
+					"default": "'[]'::jsonb"
+				},
+				"created_at": {
+					"name": "created_at",
+					"type": "timestamp with time zone",
+					"primaryKey": false,
+					"notNull": true,
+					"default": "now()"
+				},
+				"updated_at": {
+					"name": "updated_at",
+					"type": "timestamp with time zone",
+					"primaryKey": false,
+					"notNull": true,
+					"default": "now()"
+				}
+			},
+			"indexes": {},
+			"foreignKeys": {},
+			"compositePrimaryKeys": {},
+			"uniqueConstraints": {
+				"webhook_registrations_alchemy_webhook_id_unique": {
+					"name": "webhook_registrations_alchemy_webhook_id_unique",
+					"nullsNotDistinct": false,
+					"columns": ["alchemy_webhook_id"]
+				},
+				"uq_type_network": {
+					"name": "uq_type_network",
+					"nullsNotDistinct": false,
+					"columns": ["webhook_type", "network"]
+				}
+			},
+			"policies": {},
+			"checkConstraints": {},
+			"isRLSEnabled": false
+		}
+	},
+	"enums": {
+		"public.subscription_status": {
+			"name": "subscription_status",
+			"schema": "public",
+			"values": ["paused", "active", "expired"]
+		}
+	},
+	"schemas": {},
+	"sequences": {},
+	"roles": {},
+	"policies": {},
+	"views": {},
+	"_meta": {
+		"columns": {},
+		"schemas": {},
+		"tables": {}
+	}
+}

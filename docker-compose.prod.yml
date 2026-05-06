@@ -1,0 +1,77 @@
+# Production compose — uses pre-built images from ghcr.io
+# Paste this into Dokploy's compose editor
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-app}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+
+  api:
+    image: ghcr.io/shipmesh/eventmesh/api:latest
+    pull_policy: always
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-app}
+      REDIS_URL: redis://redis:6379
+      LOG_LEVEL: info
+      PUBLIC_URL: ${PUBLIC_URL}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      IS_LOCAL: ${IS_LOCAL:-false}
+      HELIUS_API_KEY: ${HELIUS_API_KEY}
+      ALCHEMY_AUTH_TOKEN: ${ALCHEMY_AUTH_TOKEN}
+      CRYPTOCOMPARE_API_KEY: ${CRYPTOCOMPARE_API_KEY}
+      NEWSAPI_API_KEY: ${NEWSAPI_API_KEY}
+      FUZZY_MATCH_MIN_SCORE: ${FUZZY_MATCH_MIN_SCORE:-0.4}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - internal
+      - dokploy-network
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.eventmesh-api.rule=Host(`api.eventmesh.cc`)
+      - traefik.http.routers.eventmesh-api.entrypoints=websecure
+      - traefik.http.routers.eventmesh-api.tls.certResolver=letsencrypt
+      - traefik.http.services.eventmesh-api.loadbalancer.server.port=3000
+      - traefik.docker.network=dokploy-network
+
+networks:
+  internal:
+  dokploy-network:
+    external: true
+
+volumes:
+  pgdata:
+  redisdata:

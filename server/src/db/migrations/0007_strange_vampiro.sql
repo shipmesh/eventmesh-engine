@@ -1,0 +1,2 @@
+CREATE INDEX "idx_subscriptions_not_deleted" ON "subscriptions" USING btree ("account_id","status") WHERE "subscriptions"."deleted_at" is null;--> statement-breakpoint
+CREATE INDEX "idx_connector_rules_active" ON "connector_rules" USING btree ("connector_id") WHERE "connector_rules"."deactivated_at" is null;

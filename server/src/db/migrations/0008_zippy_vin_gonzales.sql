@@ -1,0 +1,1 @@
+ALTER TABLE "subscriptions" ALTER COLUMN "embedding" SET DATA TYPE vector;

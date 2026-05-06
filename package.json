@@ -1,0 +1,57 @@
+{
+	"name": "eventmesh",
+	"version": "0.5.1",
+	"description": "Self-hostable real-time event subscription service for on-chain, social, and market signals",
+	"author": "Viktor Fediashev",
+	"license": "Elastic-2.0",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/shipmesh/eventmesh-engine.git"
+	},
+	"homepage": "https://github.com/shipmesh/eventmesh-engine",
+	"bugs": {
+		"url": "https://github.com/shipmesh/eventmesh-engine/issues"
+	},
+	"packageManager": "bun@1.2.4",
+	"workspaces": [
+		"./server",
+		"./shared",
+		"./cli"
+	],
+	"scripts": {
+		"dev": "turbo dev --filter=!eventmeshcc",
+		"dev:server": "turbo dev --filter=server",
+		"build": "turbo build",
+		"build:server": "turbo build --filter=server",
+		"lint": "biome lint .",
+		"type-check": "turbo type-check",
+		"test": "turbo test",
+		"test:docker": "./scripts/test.sh",
+		"test:eval": "ALCHEMY_AUTH_TOKEN=${ALCHEMY_AUTH_TOKEN:-dummy} cd server && bun test ./src/domains/subscriptions/tests/compiler.eval.test.ts",
+		"postinstall": "turbo build --filter=shared --filter=server",
+		"format": "biome format . --write"
+	},
+	"keywords": [
+		"bun",
+		"hono",
+		"events",
+		"webhooks",
+		"solana",
+		"monorepo",
+		"turbo"
+	],
+	"devDependencies": {
+		"@biomejs/biome": "^2.3.14",
+		"bun-types": "latest",
+		"turbo": "^2.6.3"
+	},
+	"peerDependencies": {
+		"typescript": "^5.8.3"
+	},
+	"dependencies": {
+		"hono": "^4.11.8"
+	},
+	"overrides": {
+		"@qvac/llm-llamacpp": "0.19.1"
+	}
+}

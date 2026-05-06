@@ -1,0 +1,38 @@
+{
+	"compilerOptions": {
+		// Shared defaults for the server, shared package, and CLI.
+		"lib": ["ESNext"],
+		"target": "ESNext",
+		"module": "ESNext",
+		"moduleDetection": "force",
+		"allowJs": false,
+
+		// Path resolution
+		"baseUrl": "./",
+		"paths": {
+			"@server/*": ["./server/src/*"],
+			"@shared/*": ["./shared/src/*"]
+		},
+
+		// Module resolution
+		"moduleResolution": "bundler",
+		"allowSyntheticDefaultImports": true,
+		"esModuleInterop": true,
+		"verbatimModuleSyntax": true,
+
+		// Strictness and best practices
+		"strict": true,
+		"forceConsistentCasingInFileNames": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUncheckedIndexedAccess": true,
+		"experimentalDecorators": true,
+
+		// Output control
+		"skipLibCheck": true,
+
+		// Optional strict flags (disabled by default)
+		"noUnusedLocals": false,
+		"noUnusedParameters": false,
+		"noPropertyAccessFromIndexSignature": false
+	}
+}

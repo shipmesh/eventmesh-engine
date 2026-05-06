@@ -1,0 +1,47 @@
+{
+	"name": "eventmeshcc",
+	"version": "0.1.6",
+	"author": "Viktor Fediashev",
+	"type": "module",
+	"description": "Eventmesh CLI — subscribe to real-world events from your terminal",
+	"license": "Elastic-2.0",
+	"keywords": [
+		"eventmesh",
+		"cli",
+		"events",
+		"subscriptions",
+		"webhooks"
+	],
+	"engines": {
+		"node": ">=18"
+	},
+	"bin": {
+		"eventmeshcc": "./dist/index.js"
+	},
+	"main": "./dist/sdk.js",
+	"exports": {
+		".": "./dist/sdk.js"
+	},
+	"files": [
+		"dist/index.js",
+		"dist/sdk.js",
+		"README.md"
+	],
+	"scripts": {
+		"dev": "bun --env-file=../.env --env-file=.env run src/index.ts",
+		"build": "bun build src/index.ts --compile --outfile dist/eventmesh && bun build src/sdk.ts --outdir dist --format esm",
+		"build:npm": "bun build src/index.ts --outfile dist/index.js --target node --format esm",
+		"build:sdk": "bun build src/sdk.ts --outdir dist --format esm",
+		"prepublishOnly": "bun run build:npm",
+		"type-check": "tsc --noEmit",
+		"test": "bun test src/tests/"
+	},
+	"dependencies": {
+		"commander": "^13.1.0"
+	},
+	"devDependencies": {
+		"@types/bun": "latest",
+		"@types/node": "^25.2.1",
+		"typescript": "~5.8.3"
+	}
+}

@@ -1,0 +1,60 @@
+{
+	"name": "server",
+	"version": "0.0.1",
+	"author": "Viktor Fediashev",
+	"main": "dist/index.js",
+	"types": "dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./client": {
+			"types": "./dist/client.d.ts",
+			"import": "./dist/client.js"
+		}
+	},
+	"scripts": {
+		"build": "tsc",
+		"dev": "bun --watch --env-file=../.env run src/index.ts & tsc --watch",
+		"db:generate": "drizzle-kit generate",
+		"db:migrate": "drizzle-kit migrate",
+		"db:push": "drizzle-kit push",
+		"db:studio": "drizzle-kit studio",
+		"db:seed": "bun run src/db/seed.ts",
+		"test": "bun test",
+		"test:evals": "ALCHEMY_AUTH_TOKEN=${ALCHEMY_AUTH_TOKEN:-dummy} bun test ./src/domains/subscriptions/tests/compiler.eval.test.ts",
+		"test:evals:cryptoprices": "EVAL_GROUP=cryptoprices bun run test:evals",
+		"test:evals:coindesk": "EVAL_GROUP=coindesk bun run test:evals",
+		"test:evals:alchemy": "EVAL_GROUP=alchemy bun run test:evals",
+		"test:evals:security": "EVAL_GROUP=security bun run test:evals",
+		"test:evals:basketball": "EVAL_GROUP=basketball bun run test:evals",
+		"test:evals:soccer": "EVAL_GROUP=soccer bun run test:evals",
+		"test:evals:football": "EVAL_GROUP=football bun run test:evals",
+		"test:evals:baseball": "EVAL_GROUP=baseball bun run test:evals",
+		"test:evals:hockey": "EVAL_GROUP=hockey bun run test:evals",
+		"test:evals:tennis": "EVAL_GROUP=tennis bun run test:evals",
+		"test:evals:all": "EVAL_RUNS=9999 bun run test:evals"
+	},
+	"dependencies": {
+		"@hono/swagger-ui": "^0.5.3",
+		"@hono/zod-openapi": "^0.19.6",
+		"@qvac/sdk": "^0.10.0",
+		"bullmq": "^5.70.4",
+		"dotenv": "^17.2.4",
+		"drizzle-orm": "^0.45.1",
+		"hono": "^4.11.8",
+		"ioredis": "^5.4.1",
+		"openai": "^4.104.0",
+		"pino": "^10.3.0",
+		"pino-pretty": "^13.1.3",
+		"postgres": "^3.4.8",
+		"shared": "workspace:*",
+		"zod": "^4.3.6"
+	},
+	"devDependencies": {
+		"@types/bun": "latest",
+		"@types/node": "^25.2.1",
+		"drizzle-kit": "^0.31.8"
+	}
+}
